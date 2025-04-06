@@ -20,7 +20,9 @@ class Category(models.Model):
 class Product(models.Model):
     name = models.CharField(max_length=150, verbose_name='наименование')
     description = models.TextField(null=True, blank=True, verbose_name='описание')
-    image = models.ImageField(upload_to='photos/', verbose_name='изображение')
+    image = models.ImageField(upload_to='catalog/photo',
+                              null=True, blank=True, verbose_name='фото',
+                              help_text='Загрузите фото товара')
     price = models.IntegerField(help_text='цена за покупку')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='дата создания')
     updated_at = models.DateTimeField(auto_now=True, verbose_name='дата последнего изменения')
