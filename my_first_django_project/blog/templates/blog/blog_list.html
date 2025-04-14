@@ -2,12 +2,12 @@
 
 {% block content %}
 <h1>Блог</h1>
-<a href="{% url 'blog_create' %}">Создать новую запись</a>
+<a href="{% url 'blog:blog_create' %}">Создать новую запись</a>
 <ul>
     {% for blog in blogs %}
         <li>
-            <a href="{% url 'blog_detail' blog.pk %}">{{ blog.title }}</a>
-            ({{ blog.created_at|date:"d.m.Y H:i" }}) — 
+            <a href="{% url 'blog:blog_detail' blog.pk %}">{{ blog.title }}</a>
+            ({{ blog.created_at|date:"d.m.Y H:i" }}) —
             {% if blog.is_published %}Опубликовано{% else %}Черновик{% endif %}
         </li>
     {% empty %}

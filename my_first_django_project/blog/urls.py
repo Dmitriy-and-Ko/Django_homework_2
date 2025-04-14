@@ -7,6 +7,8 @@ from .views import (
     BlogDeleteView,
 )
 
+app_name = 'blog'
+
 urlpatterns = [
     path('', BlogListView.as_view(), name='blog_list'),
     path('<int:pk>/', BlogDetailView.as_view(), name='blog_detail'),
