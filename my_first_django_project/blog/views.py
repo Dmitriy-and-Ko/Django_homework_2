@@ -13,15 +13,18 @@ class BlogListView(ListView):
     context_object_name = 'blogs'
 
     def get_queryset(self):
-        return Blog.objects.filter(is_published=True).order_by('-created_at')
+        return Blog.objects.filter(is_published=True)
 
 
 class BlogCreateView(CreateView):
     model = Blog
-    fields = "__all__"
+    fields = ['title', 'preview', 'content', 'is_published']
     template_name = 'blog/blog_form.html'
-    success_url = reverse_lazy('blog_list')
+    success_url = reverse_lazy('blog:blog_list')
 
+    def form_valid(self, form):
+        form.instance.is_published = True  # публикуем автоматически
+        return super().form_valid(form)
 
 class BlogDetailView(DetailView):
     model = Blog
@@ -38,7 +41,7 @@ class BlogDetailView(DetailView):
 
 class BlogUpdateView(UpdateView):
     model = Blog
-    fields = "__all__"
+    fields = ["title", "created_at", "preview", "content"]
     template_name = 'blog/blog_form.html'
     success_url = reverse_lazy('blog_list')
 

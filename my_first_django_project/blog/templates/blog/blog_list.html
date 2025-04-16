@@ -1,17 +1,16 @@
-{% extends 'base.html' %}
+<!-- books_list.html -->
+{% extends 'blog/blog_base.html' %}
+
+{% block title %}Список тем{% endblock %}
 
 {% block content %}
-<h1>Блог</h1>
-<a href="{% url 'blog:blog_create' %}">Создать новую запись</a>
-<ul>
+{% include 'blog/header.html' %}
+<h2>Список тем</h2>
+<ul class="list-group">
     {% for blog in blogs %}
-        <li>
-            <a href="{% url 'blog:blog_detail' blog.pk %}">{{ blog.title }}</a>
-            ({{ blog.created_at|date:"d.m.Y H:i" }}) —
-            {% if blog.is_published %}Опубликовано{% else %}Черновик{% endif %}
+        <li class="list-group-item">
+            <a href="{% url 'blog:blog_detail' blog.pk %}">{{ blog.title }}</a> - {{ blog.created_at|date:"d M Y" }} - {{ blog.preview }} {{ blog.content }}
         </li>
-    {% empty %}
-        <li>Нет записей.</li>
     {% endfor %}
 </ul>
 {% endblock %}
