@@ -1,26 +1,19 @@
-# from django.shortcuts import render, get_object_or_404
-#
-# from catalog.models import Product
-from django.views.generic import TemplateView, ListView, DetailView
-from catalog.models import Product
+from django.views.generic import TemplateView, ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.urls import reverse_lazy
+from .models import Product  # Убедись, что Product импортирован
+from .forms import ProductForm
 
-# Create your views here.
+class MyProductCreateView(CreateView):
+    model = Product
+    form_class = ProductForm
+    template_name = 'catalog/product_form.html'
+    success_url = reverse_lazy('catalog:product_list')
 
-# def home(request):
-#     return render(request, 'home.html')
-#
-# def contacts(request):
-#     return render(request, 'contacts.html')
-#
-# def product_list(request):
-#     products = Product.objects.all()
-#     context = {'products': products}
-#     return render(request, 'products_list.html', context)
-#
-# def products_detail(request, pk):
-#     product = get_object_or_404(Product, pk=pk)
-#     context = {'product': product}
-#     return render(request, 'products_detail.html', context)
+class MyProductUpdateView(UpdateView):
+    model = Product
+    form_class = ProductForm
+    template_name = 'catalog/product_form.html'
+    success_url = reverse_lazy('catalog:product_list')
 
 class HomeView(TemplateView):
     template_name = 'home.html'
@@ -37,3 +30,8 @@ class ProductDetailView(DetailView):
     model = Product
     template_name = 'products_detail.html'
     context_object_name = 'product'
+
+class MyProductDeleteView(DeleteView):
+    model = Product
+    template_name = 'catalog/product_confirm_delete.html'
+    success_url = reverse_lazy('catalog:product_list')
