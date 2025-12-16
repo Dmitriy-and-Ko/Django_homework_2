@@ -1,0 +1,15 @@
+<!-- books_form.html -->
+{% extends 'blog/blog_base.html' %}
+
+{% block title %}Форма блога{% endblock %}
+
+{% block content %}
+{% include 'blog/header.html' %}
+<h2>Форма блога</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% url 'blog:blog_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
