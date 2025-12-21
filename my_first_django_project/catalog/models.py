@@ -29,6 +29,13 @@ class Product(models.Model):
 
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
 
+    is_published = models.BooleanField(
+        default=False,
+        verbose_name='статус публикации',
+        help_text='Отметьте, если продукт опубликован'
+    )
+    # default=False — продукт по умолчанию НЕ опубликован
+
 
     def __str__(self):
         return self.name
@@ -37,4 +44,15 @@ class Product(models.Model):
         verbose_name = 'продукт'
         verbose_name_plural = 'продукты'
         ordering = ['name']
+
+        permissions = [
+            (
+                'can_unpublish_product',
+                'Может снимать продукт с публикации'
+            ),
+        ]
+        # Это право позволит:
+        # – снимать продукт с публикации
+        # – проверять доступ через user.has_perm(...)
+        # – назначать его группе «Модератор продуктов»
 
