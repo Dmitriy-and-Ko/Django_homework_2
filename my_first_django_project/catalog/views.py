@@ -19,6 +19,9 @@ class MyProductUpdateView(UpdateView):
     template_name = 'catalog/product_form.html'
     success_url = reverse_lazy('catalog:product_list')
 
+    def get_queryset(self):
+        return Product.objects.filter(owner=self.request.user)
+
 class HomeView(TemplateView):
     template_name = 'home.html'
 
