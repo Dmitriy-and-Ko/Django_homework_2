@@ -42,3 +42,11 @@ class MyProductDeleteView(DeleteView):
     model = Product
     template_name = 'catalog/product_confirm_delete.html'
     success_url = reverse_lazy('catalog:product_list')
+
+    def get_queryset(self):
+        user = self.request.user
+
+        if user.has_perm('catalog.can_unpublish_product'):
+            return Product.objects.all()  # модератор может удалять всё
+
+        return Product.objects.filter(owner=user)  # владелец — только своё
