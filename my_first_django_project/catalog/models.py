@@ -1,5 +1,7 @@
 from django.db import models
+from django.contrib.auth import get_user_model
 
+User = get_user_model()
 # Create your models here.
 
 class Category(models.Model):
@@ -35,6 +37,13 @@ class Product(models.Model):
         help_text='Отметьте, если продукт опубликован'
     )
     # default=False — продукт по умолчанию НЕ опубликован
+
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name='владелец',
+        related_name='products'
+    )  # добавляем пользователя, связь «многие к одному»
 
 
     def __str__(self):
