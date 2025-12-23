@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>{{ product.name }}</h2>
+  <p><strong>Описание:</strong> {{ product.description }}</p>
+  <p><strong>Цена:</strong> {{ product.price }} ₽</p>
+
+<!--  <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-primary">Изменить</a>-->
+  {% if product.owner == user %}
+    <a href="{% url 'catalog:product_update' product.pk %}"
+      class="btn btn-primary">
+       Изменить
+    </a>
+  {% endif %}
+<!--  <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn-danger">Удалить</a>-->
+  {% if product.owner == user or perms.catalog.can_unpublish_product %}
+    <a href="{% url 'catalog:product_delete' product.pk %}"
+      class="btn btn-danger">
+      Удалить
+    </a>
+  {% endif %}
+  <a href="{% url 'catalog:product_list' %}" class="btn btn-secondary">Назад</a>
+</div>
+{% endblock %}
