@@ -12,6 +12,7 @@ dotenv = "^0.9.9"
 pillow = "^11.1.0"
 ipython = "^9.0.2"
 django = "4.2.2"
+redis = "^7.1.0"
 
 
 [build-system]

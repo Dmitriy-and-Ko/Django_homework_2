@@ -164,3 +164,12 @@ EMAIL_USE_SSL = True
 EMAIL_HOST_USER = 'dimitriy.kovshov@yandex.kz'
 EMAIL_HOST_PASSWORD = 'cwecqinwxybjegzu'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+CACHE_ENABLED = True
+if CACHE_ENABLED:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+            'LOCATION': 'redis://localhost:6379',
+        }
+    }
