@@ -2,6 +2,7 @@ from django.views.generic import TemplateView, ListView, DetailView, CreateView,
 from django.urls import reverse_lazy
 from .models import Product  # Убедись, что Product импортирован
 from .forms import ProductForm
+from .services import get_products_by_category
 
 class MyProductCreateView(CreateView):
     model = Product
@@ -37,6 +38,14 @@ class ProductDetailView(DetailView):
     model = Product
     template_name = 'products_detail.html'
     context_object_name = 'product'
+
+class ProductsByCategoryView(ListView):
+    template_name = 'catalog/products_by_category.html'
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        category_id = self.kwargs['category_id']
+        return get_products_by_category(category_id)
 
 class MyProductDeleteView(DeleteView):
     model = Product
