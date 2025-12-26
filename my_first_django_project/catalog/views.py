@@ -3,6 +3,7 @@ from django.urls import reverse_lazy
 from .models import Product  # Убедись, что Product импортирован
 from .forms import ProductForm
 from .services import get_products_by_category
+from django.core.cache import cache
 
 class MyProductCreateView(CreateView):
     model = Product
@@ -33,6 +34,19 @@ class ProductListView(ListView):
     model = Product
     template_name = 'products_list.html'
     context_object_name = 'products'
+
+    def get_queryset(self):
+        cache_key = 'product_list'
+        products = cache.get(cache_key)
+
+        if products is None:
+            print('Данные взяты из БД')
+            products = list(Product.objects.all())
+            cache.set(cache_key, products, 60)
+        else:
+            print('Данные взяты из кеша')
+
+        return products
 
 class ProductDetailView(DetailView):
     model = Product
